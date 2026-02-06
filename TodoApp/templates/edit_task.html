@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Edit Task</h2>
+
+<form method="post">
+    <input type="text" name="title" value="{{ task[1] }}" required>
+
+    <select name="status">
+        <option value="Pending" {% if task[2]=='Pending' %}selected{% endif %}>
+            Pending
+        </option>
+        <option value="Done" {% if task[2]=='Done' %}selected{% endif %}>
+            Done
+        </option>
+    </select>
+
+    <button type="submit">Update</button>
+</form>
+
+<a href="/">⬅ Back</a>
+
+{% endblock %}

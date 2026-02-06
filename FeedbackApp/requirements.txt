@@ -1,0 +1,82 @@
+
+CHEATSHEET FEEDBCKAPP
+
+
+from fpdf import FPDF
+
+pdf = FPDF()
+pdf.add_page()
+pdf.set_auto_page_break(auto=True, margin=15)
+
+# Title
+pdf.set_font("Arial", 'B', 16)
+pdf.cell(0, 10, "Feedback App Cheatsheet (Flask + SQLite)", ln=True, align='C')
+pdf.ln(10)
+
+# Content
+pdf.set_font("Arial", '', 12)
+content = """
+1. Folder Structure:
+feedback_db_app/
+├── app.py              # Flask main file
+├── templates/
+│   ├── index.html      # Home page
+│   └── edit.html       # Edit feedback page
+├── static/
+│   └── style.css       # CSS
+└── requirements.txt    # Installed packages
+
+2. Required Packages:
+pip install flask flask_sqlalchemy
+(Optional: gunicorn, pymysql for production)
+
+3. app.py Key Points:
+- Database setup (SQLite):
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///feedback.db'
+    db = SQLAlchemy(app)
+
+- Database model:
+    class Feedback(db.Model):
+        id = db.Column(db.Integer, primary_key=True)
+        name = db.Column(db.String(100), nullable=False)
+        email = db.Column(db.String(100), nullable=False)
+        message = db.Column(db.Text, nullable=False)
+
+- Routes:
+    /         -> Home page, show all feedbacks
+    /submit   -> Add feedback (POST)
+    /delete/<id> -> Delete feedback
+    /edit/<id>   -> Edit feedback (GET & POST)
+
+- Run app:
+    app.run(debug=True)  # Set False for production
+
+4. index.html:
+- Form: Add feedback (name, email, message)
+- List: Show all feedbacks
+- Links: Edit / Delete feedback
+
+5. edit.html:
+- Pre-filled form for selected feedback
+- Update feedback and save to database
+
+6. style.css:
+- Basic styling for form, buttons, container
+- Clean and centered page layout
+
+7. Core Functionalities:
+- Add, List, Edit, Delete feedback
+- Permanent storage in SQLite
+
+8. Optional Improvements:
+- Bootstrap / Tailwind UI
+- Flash messages
+- User authentication
+- Upgrade database to MySQL/PostgreSQL
+- Deployment on Heroku / PythonAnywhere
+"""
+
+pdf.multi_cell(0, 7, content)
+pdf.output("Feedback_App_Cheatsheet.pdf")
+
+print("PDF generated successfully!")

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Attendance</h2>
+
+<form method="POST">
+<input name="emp_id" placeholder="Employee ID">
+<input type="date" name="date">
+<input name="status">
+<button>Mark</button>
+</form>
+
+<hr>
+
+{% for r in records %}
+<p>{{ r.emp_id }} | {{ r.date }} | {{ r.status }}</p>
+{% endfor %}
+
+{% endblock %}

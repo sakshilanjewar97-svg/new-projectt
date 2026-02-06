@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Leave Request</h2>
+
+<form method="POST">
+<input type="date" name="from_date">
+<input type="date" name="to_date">
+<input name="reason">
+<button>Apply</button>
+</form>
+
+<hr>
+
+{% for l in leaves %}
+<p>{{ l.emp_id }} - {{ l.status }}</p>
+{% endfor %}
+
+{% endblock %}

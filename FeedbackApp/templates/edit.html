@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Feedback</h1>
+        
+        <form action="" method="POST">
+            <input type="text" name="name" value="{{ feedback.name }}" required>
+            <input type="email" name="email" value="{{ feedback.email }}" required>
+            <textarea name="message" required>{{ feedback.message }}</textarea>
+            <button type="submit">Update Feedback</button>
+        </form>
+
+        <p style="text-align:center;"><a href="/">Back to Feedback List</a></p>
+    </div>
+</body>
+</html>
